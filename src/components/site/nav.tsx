@@ -78,12 +78,10 @@ export function SiteNav() {
           ))}
           <li>
             <a
-              href="/#download"
+              href="https://play.google.com/store/apps/details?id=com.mediq.health&hl=en"
+              target="_blank"
               className="mt-2 flex min-h-11 items-center justify-center rounded-pill bg-ink text-sm font-medium text-invert"
-              onClick={(e) => {
-                if (scrollToHash("/#download")) e.preventDefault();
-                setOpen(false);
-              }}
+              onClick={() => setOpen(false)}
             >
               Get the App
             </a>
