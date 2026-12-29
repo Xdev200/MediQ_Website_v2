@@ -54,51 +54,83 @@ const SECTIONS: LegalSection[] = [
           <li>Sleep duration, sleep cycles, and quality score.</li>
           <li>Heart rate, resting heart rate, and heart rate variability (HRV).</li>
           <li>Blood pressure, blood glucose, and oxygen saturation (SpO₂).</li>
-          <li>Body temperature, weight, body fat, muscle mass, and BMI.</li>
+          <li>Body temperature, height, weight, waist, body fat, muscle mass, and BMI.</li>
+          <li>Workouts and exercise sessions.</li>
+          <li>Period, pregnancy, and postpartum details, if you choose to enter them.</li>
+          <li>Lab reports you upload and the test results read from them.</li>
         </ul>
         <h3>B. Nutrition Logs</h3>
         <p>
           Nutrition data, including food descriptions, logged meals, estimated macros (proteins, fats, carbs), calories,
-          and micronutrient tracking. If you use our voice logging feature, we process temporary voice recordings to
-          transcribe and analyze the meal details.
+          and micronutrient tracking. If you log by voice, your phone's speech service turns your speech into text. That
+          service is provided by Apple on iPhone and usually by Google on Android, under their own privacy policies. We
+          receive the text, not the recording.
         </p>
         <h3>C. Personal Profile Details</h3>
         <p>
           Details such as age, gender, height, weight, activity levels, and health goals to configure health algorithms,
           calculate BMR/TDEE targets, and personalize AI insights.
         </p>
-        <h3>D. Device and Technical Information</h3>
-        <p>
-          Device identification tokens, operating system versions, app version details, usage logs, and diagnostics.
-          This helps us troubleshoot performance issues and improve reliability.
-        </p>
+        <h3>D. Device and Usage Information</h3>
+        <ul>
+          <li>
+            <strong>Device details:</strong> an ID created for your installation of the App, your phone's operating
+            system, the app version, and a notification token if you allow notifications.
+          </li>
+          <li>
+            <strong>App events:</strong> a few actions, such as first open, sign-in, joining a gym, and gym check-in.
+            They are saved with your account and never include your health records.
+          </li>
+          <li>
+            <strong>Reminder history:</strong> the reminders you receive and tap, so we can limit and time them.
+          </li>
+        </ul>
+        <p>We do not track you across other companies' apps or websites.</p>
       </>
     ),
   },
   {
     id: "wearable-integrations",
-    title: "Wearable Integrations & Android Health Connect",
+    title: "Apple Health & Android Health Connect",
     body: (
       <>
         <p>
-          MediQ integrates with <strong>Android Health Connect</strong> and wearable devices to fetch fitness and health
-          metrics automatically.
+          With your permission, MediQ reads health and fitness data from <strong>Apple Health</strong> on iPhone and{" "}
+          <strong>Health Connect</strong> on Android. Connecting is optional.
         </p>
+        <h3>Apple Health</h3>
         <ul>
           <li>
-            <strong>Granular Controls:</strong> You choose which metrics to sync. You can enable or disable permissions
-            at any time through your device's settings menu.
+            <strong>What we read:</strong> steps, walking and running distance, active energy, workouts, heart rate,
+            resting heart rate, heart rate variability, sleep, blood oxygen, height, and weight.
           </li>
           <li>
-            <strong>Data Handling Restrictions:</strong> Any data retrieved from Health Connect or other wearable
-            integrations is used solely to display metrics on your dashboard, perform trend analysis, and generate AI
-            insights. We do not sell or lease this data to advertisers or third-party brokers.
+            <strong>Read only:</strong> MediQ does not write anything to Apple Health.
           </li>
           <li>
-            <strong>Google Play Developer Policy Compliance:</strong> Our use of information received from Health
-            Connect adheres strictly to the Health Connect Permissions Policy, including the Limited Use requirements.
+            <strong>Your control:</strong> you choose which types to share. To change this later, open the Health app on
+            your iPhone and review the access given to MediQ. Turning access off stops new data from being read. It does
+            not remove data already saved in MediQ, which you can delete in the App.
           </li>
         </ul>
+        <h3>Health Connect</h3>
+        <ul>
+          <li>
+            <strong>Your control:</strong> you choose which metrics to sync, and can change this at any time in your
+            phone's settings.
+          </li>
+          <li>
+            <strong>Google Play policy:</strong> our use of information received from Health Connect adheres to the
+            Health Connect Permissions Policy, including the Limited Use requirements.
+          </li>
+        </ul>
+        <h3>How we use this data</h3>
+        <p>
+          We use data from Apple Health and Health Connect only to provide MediQ's health and fitness features: showing
+          your metrics, calculating your scores and trends, and giving you insights. We save it to your MediQ account on
+          our servers. We do not use it for advertising or marketing, and we do not sell it or share it with
+          advertisers or data brokers.
+        </p>
       </>
     ),
   },
@@ -115,8 +147,8 @@ const SECTIONS: LegalSection[] = [
             To generate AI-powered insights, spotting weekly or monthly health trends and recommending action plans
             (e.g., activity distribution).
           </li>
-          <li>To support core safety features such as your emergency SOS alert triggers.</li>
-          <li>To monitor application performance, fix crashes, and release security updates.</li>
+          <li>To sync your data, and to send and time reminders and notifications.</li>
+          <li>To understand how the App is used and improve it.</li>
         </ul>
       </>
     ),
@@ -132,8 +164,8 @@ const SECTIONS: LegalSection[] = [
             <strong>Local Storage:</strong> Your health records and credentials can be stored securely on your device.
           </li>
           <li>
-            <strong>Cloud Backup & Sync:</strong> If you use our cloud sync service, your data is transferred using
-            end-to-end encryption (TLS/HTTPS) and stored on secure cloud databases.
+            <strong>Cloud Storage:</strong> Your data travels between the App and our servers over encrypted
+            connections (HTTPS) and is stored in our cloud databases and file storage.
           </li>
           <li>
             <strong>Access Restrictions:</strong> Administrative access to the underlying database structures is heavily
@@ -155,9 +187,34 @@ const SECTIONS: LegalSection[] = [
             or doctor).
           </li>
           <li>
-            <strong>Service Providers:</strong> Secure sub-processors assisting us with essential app services (e.g.,
-            transcription API for voice-based macro logging). These partners are legally bound to protect your data and
-            are prohibited from using it for any other purpose.
+            <strong>Your Gym:</strong> If you join a gym, its owner and trainers can see your name, email, membership
+            status, check-ins, logged workouts, body measurement history, and program enrolments. Other members see your
+            leaderboard name, score, and streaks only if you turn on the gym leaderboard.
+          </li>
+          <li>
+            <strong>Service Providers:</strong> These companies process data for us, only to run MediQ:
+            <ul>
+              <li>
+                <strong>Amazon Web Services</strong>: sign-in, app servers, and file storage.
+              </li>
+              <li>
+                <strong>Supabase</strong>: the database that stores your profile and health records.
+              </li>
+              <li>
+                <strong>Google Gemini</strong>: reads the lab reports you upload, and estimates nutrition or exercise
+                details from the food or exercise name you search for. A lab report may include your name and other
+                details printed on it. The App asks your permission first, and you can change your choice in Privacy
+                Settings.
+              </li>
+              <li>
+                <strong>Expo</strong>: delivers notifications through Apple and Google, if you allow them.
+              </li>
+              <li>
+                <strong>Apple and Google</strong>: sign-in, if you choose "Continue with Apple" or "Continue with
+                Google".
+              </li>
+            </ul>
+            Their servers may be outside India.
           </li>
           <li>
             <strong>Legal Requirements:</strong> If required by law, court order, or governmental authority to protect
@@ -175,12 +232,26 @@ const SECTIONS: LegalSection[] = [
         <p>You have full ownership of your health profile. You can:</p>
         <ul>
           <li>Review and edit your logs, height, weight, and age settings directly inside the App.</li>
-          <li>Export your stored metrics at any time in standard formats (such as CSV or JSON).</li>
           <li>
-            Request permanent deletion of your account and all associated cloud-synced health data by contacting us at
-            the support email provided below.
+            Turn off Usage Analytics in the App's privacy settings to stop app events. Reminder history is still kept.
+          </li>
+          <li>Export your health data as an Excel file from the App's privacy settings.</li>
+          <li>
+            Delete your health data, or your whole account and its data, from the App's privacy settings. You can also
+            email us at the address below and ask us to do it.
+          </li>
+          <li>
+            MediQ and FitLog share one account, so deleting your account removes your data from both apps.
+          </li>
+          <li>
+            If you signed in with Apple, you can also remove MediQ from the Sign in with Apple list in your iPhone's
+            Apple Account settings.
           </li>
         </ul>
+        <p>
+          Some Android versions of the App do not have the Google Gemini permission or the updated Usage Analytics
+          setting yet. Until yours does, you can email us at the address below to ask about these choices.
+        </p>
       </>
     ),
   },
@@ -202,7 +273,7 @@ function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="June 8, 2026"
+      updated="December 29, 2026"
       lead="How MediQ collects, stores and protects your health data — and the control you keep over it."
       icon={ShieldCheck}
       wash="from-wash to-wash-lilac"
